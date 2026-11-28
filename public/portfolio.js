@@ -3,15 +3,49 @@ if (window.parent !== window && window.name === 'portfolio-flight-content') {
   document.documentElement.classList.add('flight-preview');
 }
 
-const triggers = document.querySelectorAll('[data-lightbox]');
-for (const trigger of triggers) {
-  trigger.addEventListener('click', event => {
-    const dialog = document.getElementById(trigger.dataset.lightbox);
-    if (!dialog || !dialog.showModal) return;
-    event.preventDefault();
-    dialog.showModal();
-  });
+function isPlainClick(event) {
+  return !event.defaultPrevented && event.button === 0 && !event.ctrlKey &&
+    !event.metaKey && !event.shiftKey && !event.altKey;
 }
+
+const galleryDialog = document.querySelector('#art-view');
+if (galleryDialog) {
+  const items = Array.from(document.querySelectorAll('[data-lightbox]'));
+  const image = galleryDialog.querySelector('img');
+  const title = galleryDialog.querySelector('#art-title');
+  const description = galleryDialog.querySelector('#art-description');
+  let current = 0;
+  let opener;
+
+  function showArtwork(index) {
+    current = (index + items.length) % items.length;
+    const item = items[current];
+    const caption = item.closest('figure').querySelector('figcaption');
+    image.src = item.href;
+    image.alt = item.querySelector('img').alt;
+    title.textContent = caption.querySelector('h2').textContent;
+    description.textContent = caption.querySelector('p').textContent;
+  }
+  items.forEach((item, index) => {
+    item.addEventListener('click', event => {
+      if (!isPlainClick(event) || !galleryDialog.showModal) return;
+      event.preventDefault();
+      opener = item;
+      showArtwork(index);
+      galleryDialog.showModal();
+    });
+  });
+  for (const button of galleryDialog.querySelectorAll('[data-step]')) {
+    button.addEventListener('click', () => showArtwork(current + Number(button.dataset.step)));
+  }
+  galleryDialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showArtwork(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  galleryDialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+}
+
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
@@ -80,6 +114,7 @@ for (const pin of document.querySelectorAll('[data-place]')) {
     arrival.querySelector('#place-coordinates').textContent = place.coordinates;
     arrival.querySelector('#place-note').textContent = place.note;
     cardEntrance?.cancel();
+    pin.focus({ preventScroll: true });
     arrival.showModal();
     bringCardIn(place.vehicle);
   });
@@ -91,28 +126,31 @@ const destinations = {
   'art.html': 'airplane'
 };
 
+const header = document.querySelector('.top');
+const root = document.documentElement;
+function measureHeader() {
+  root.style.setProperty('--header-height', header.offsetHeight + 'px');
+}
+measureHeader();
+new ResizeObserver(measureHeader).observe(header);
+
+let activeFlight = null;
 function startFlight(link, vehicle) {
+  if (activeFlight?.url === link.href) return;
+  activeFlight?.cancel();
   const stage = document.createElement('div');
   stage.className = 'flight-stage';
-  const header = document.querySelector('header.top');
-  function fitBelowHeader() {
-    stage.style.top = Math.max(0, header.getBoundingClientRect().bottom) + 'px';
-  }
-  fitBelowHeader();
-  const headerSize = new ResizeObserver(fitBelowHeader);
-  headerSize.observe(header);
+  stage.setAttribute('aria-hidden', 'true');
   const sheet = document.createElement('div');
   sheet.className = 'trip ' + vehicle;
-  sheet.setAttribute('aria-hidden', 'true');
   sheet.inert = true;
 
-  // The destination renders its main content at the same width as the real page.
+  // The destination preview omits its header. The real navigation stays interactive above it.
   const preview = document.createElement('iframe');
   preview.name = 'portfolio-flight-content';
   preview.title = link.textContent.trim();
   preview.tabIndex = -1;
   preview.src = link.href;
-
   const tow = document.createElement('div');
   tow.className = 'tow';
   const craft = document.createElement('div');
@@ -120,37 +158,43 @@ function startFlight(link, vehicle) {
   craft.append(vehicleIcon(vehicle));
   tow.append(craft);
   sheet.append(preview, tow);
+  stage.append(sheet);
 
   let finished = false;
+  function cancel() {
+    finished = true;
+    clearTimeout(fallback);
+    stage.remove();
+    activeFlight = null;
+  }
   function arrive() {
     if (finished) return;
     finished = true;
     clearTimeout(fallback);
-    headerSize.disconnect();
     location.assign(link.href);
   }
-  function depart() {
-    sheet.classList.add('moving');
-  }
-  // A slow preview or an interrupted animation must still follow the original link.
-  preview.addEventListener('load', depart, { once: true });
+  preview.addEventListener('load', () => sheet.classList.add('moving'), { once: true });
   sheet.addEventListener('animationend', event => {
     if (event.target === sheet) arrive();
   });
   const fallback = setTimeout(arrive, 2800);
-  link.closest('dialog')?.close();
-  stage.append(sheet);
+  activeFlight = { url: link.href, cancel };
   document.body.append(stage);
 }
 
-for (const link of document.querySelectorAll('a[data-trip], nav a')) {
-  const vehicle = link.dataset.trip || destinations[link.getAttribute('href')];
-  if (!vehicle || link.href === location.href) continue;
+for (const link of document.querySelectorAll('a[data-trip], .top a, .back')) {
   link.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || reducedMotion.matches) return;
+    if (!isPlainClick(event) || link.hasAttribute('download')) return;
+    const vehicle = link.dataset.trip || destinations[link.getAttribute('href')];
+    if (!vehicle || reducedMotion.matches || link.href === location.href) {
+      activeFlight?.cancel();
+      return;
+    }
     event.preventDefault();
-    if (!document.querySelector('.trip')) startFlight(link, vehicle);
+    startFlight(link, vehicle);
   });
 }
-window.addEventListener('pageshow', () => document.querySelector('.flight-stage')?.remove());
+window.addEventListener('pagehide', () => activeFlight?.cancel());
+window.addEventListener('pageshow', event => {
+  if (event.persisted) activeFlight?.cancel();
+});

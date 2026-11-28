@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ba96e3"><title>Art gallery · Katherine Hua</title>
+<meta name="theme-color" content="#ba96e3"><link rel="icon" type="image/svg+xml" href="assets/pixel-star.svg"><title>Art gallery · Katherine Hua</title>
+<link rel="preload" href="assets/player-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="portfolio.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="navwrap"><a class="brand" href="index.html" aria-label="Katherine Hua, home"><img class="brandstar" src="assets/pixel-star.svg" alt=""> katherine hua</a>
@@ -8,5 +9,32 @@
 <a href="research.html">Research</a>
 <a aria-current="page" href="art.html">Art</a>
 <a href="about.html">About &amp; Contact</a></nav><a class="resume" href="assets/Katherine-Hua-Resume.pdf" download>Résumé ↓</a></div></header>
-<main id="main"><section class="sheet "><h1>Art gallery</h1><p class="intro">Stand-in images for the gallery preview. Select an image to see it at full size.</p><div class="gallery"><figure><a data-lightbox="painting-view" href="assets/painting.jpg" aria-label="Enlarge painting sample"><img src="assets/painting.jpg" alt="A floral still life with bright petals against a dark ground."><span aria-hidden="true">⤢</span></a><figcaption><h2>Painting</h2><p>A floral still life with bright petals against a dark ground.</p></figcaption></figure><figure><a data-lightbox="ceramics-view" href="assets/ceramics.jpg" aria-label="Enlarge pottery sample"><img src="assets/ceramics.jpg" alt="Three pale vessels arranged around a single branch."><span aria-hidden="true">⤢</span></a><figcaption><h2>Pottery</h2><p>Three pale vessels arranged around a single branch.</p></figcaption></figure><figure><a data-lightbox="graphic-view" href="assets/graphic.jpg" aria-label="Enlarge digital art sample"><img src="assets/graphic.jpg" alt="Soft bands of blue, orange, and pink blend into one another."><span aria-hidden="true">⤢</span></a><figcaption><h2>Digital art</h2><p>Soft bands of blue, orange, and pink blend into one another.</p></figcaption></figure><figure><a data-lightbox="studio-view" href="assets/studio.jpg" aria-label="Enlarge studio process sample"><img src="assets/studio.jpg" alt="Brushes and thick washes of color across a work surface."><span aria-hidden="true">⤢</span></a><figcaption><h2>Studio process</h2><p>Brushes and thick washes of color across a work surface.</p></figcaption></figure></div><dialog class="artmodal" id="painting-view" aria-labelledby="painting-title"><div class="dialoghead"><h2 id="painting-title">Painting</h2><button class="close" aria-label="Close">×</button></div><img src="assets/painting.jpg" alt="A floral still life with bright petals against a dark ground."><p>A floral still life with bright petals against a dark ground.</p></dialog><dialog class="artmodal" id="ceramics-view" aria-labelledby="ceramics-title"><div class="dialoghead"><h2 id="ceramics-title">Pottery</h2><button class="close" aria-label="Close">×</button></div><img src="assets/ceramics.jpg" alt="Three pale vessels arranged around a single branch."><p>Three pale vessels arranged around a single branch.</p></dialog><dialog class="artmodal" id="graphic-view" aria-labelledby="graphic-title"><div class="dialoghead"><h2 id="graphic-title">Digital art</h2><button class="close" aria-label="Close">×</button></div><img src="assets/graphic.jpg" alt="Soft bands of blue, orange, and pink blend into one another."><p>Soft bands of blue, orange, and pink blend into one another.</p></dialog><dialog class="artmodal" id="studio-view" aria-labelledby="studio-title"><div class="dialoghead"><h2 id="studio-title">Studio process</h2><button class="close" aria-label="Close">×</button></div><img src="assets/studio.jpg" alt="Brushes and thick washes of color across a work surface."><p>Brushes and thick washes of color across a work surface.</p></dialog></section></main>
+<main id="main" tabindex="-1"><section class="sheet work-page"><header class="collection-head"><h1>Art gallery</h1><p class="photo-note">The gallery uses stand-in images.</p></header>
+<div class="gallery">
+  <figure><a class="work-image" data-lightbox aria-haspopup="dialog" href="assets/painting.jpg" aria-label="Enlarge painting sample"><img src="assets/painting.jpg" alt="A floral still life with bright petals against a dark ground."><span aria-hidden="true">⤢</span></a>
+    <figcaption><h2>Painting</h2><p>A floral still life with bright petals against a dark ground.</p></figcaption>
+  </figure>
+  <figure><a class="work-image" data-lightbox aria-haspopup="dialog" href="assets/ceramics.jpg" aria-label="Enlarge pottery sample"><img src="assets/ceramics.jpg" alt="Three pale vessels arranged around a single branch."><span aria-hidden="true">⤢</span></a>
+    <figcaption><h2>Pottery</h2><p>Three pale vessels arranged around a single branch.</p></figcaption>
+  </figure>
+  <figure><a class="work-image" data-lightbox aria-haspopup="dialog" href="assets/graphic.jpg" aria-label="Enlarge digital art sample"><img src="assets/graphic.jpg" alt="Soft bands of blue, orange, and pink blend into one another."><span aria-hidden="true">⤢</span></a>
+    <figcaption><h2>Digital art</h2><p>Soft bands of blue, orange, and pink blend into one another.</p></figcaption>
+  </figure>
+  <figure><a class="work-image" data-lightbox aria-haspopup="dialog" href="assets/studio.jpg" aria-label="Enlarge studio process sample"><img src="assets/studio.jpg" alt="Brushes and thick washes of color across a work surface."><span aria-hidden="true">⤢</span></a>
+    <figcaption><h2>Studio process</h2><p>Brushes and thick washes of color across a work surface.</p></figcaption>
+  </figure>
+</div>
+<dialog class="artmodal" id="art-view" aria-labelledby="art-title" aria-describedby="art-description">
+  <div class="art-frame">
+    <img alt="">
+    <button class="close" type="button" aria-label="Close artwork" autofocus>×</button>
+  </div>
+  <div class="art-caption">
+    <div aria-live="polite" aria-atomic="true"><h2 id="art-title"></h2><p id="art-description"></p></div>
+    <div class="art-controls" role="group" aria-label="Browse artworks">
+      <button type="button" data-step="-1" aria-label="Previous artwork">←</button>
+      <button type="button" data-step="1" aria-label="Next artwork">→</button>
+    </div>
+  </div>
+</dialog></section></main>
 <footer><span>Katherine Hua</span><a href="mailto:katherine.hua@duke.edu">katherine.hua@duke.edu ↗</a></footer></body></html>
