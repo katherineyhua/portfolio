@@ -25,21 +25,28 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
  .stubbase span{font-size:8px;letter-spacing:0}
 }
 
+.top { position: sticky; top: 0; z-index: 101; background: var(--purple); }
+.skip:focus { z-index: 102; }
+.flight-preview .top, .flight-preview .skip { display: none; }
+.flight-stage { position: fixed; inset: 0; z-index: 100; overflow: clip; pointer-events: none; }
+:root {
+  --vehicle-width: clamp(138px, 17vw, 245px);
+  --vehicle-height: clamp(104px, min(14vw, 19vh), 185px);
+}
+
 /* The vehicle sits ahead of the incoming page, with a tow line attached to its edge. */
 .trip {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 100;
   background: var(--purple);
-  border-top: 3px solid var(--ink);
-  transform: translateY(calc(100% + 160px));
+  box-shadow: 0 -2px 0 var(--ink);
+  transform: translateY(calc(100% + var(--vehicle-height) + 40px));
   pointer-events: none;
 }
 .trip iframe { display: block; width: 100%; height: 100%; border: 0; }
 .trip.airplane {
-  border-top: 0;
-  border-left: 3px solid var(--ink);
-  transform: translateX(calc(100% + 160px));
+  box-shadow: -2px 0 0 var(--ink);
+  transform: translateX(calc(100% + var(--vehicle-width) + 40px));
 }
 .trip.moving { animation: fly-up 1.22s cubic-bezier(.26,.6,.36,1) both; }
 .trip.airplane.moving { animation-name: fly-left; }
@@ -49,7 +56,7 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
   left: 46%;
   display: grid;
   justify-items: center;
-  width: 96px;
+  width: var(--vehicle-width);
   transform: translateX(-50%);
 }
 .tow::after {
@@ -60,7 +67,7 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
   box-shadow: 1px 0 white;
 }
 .craft { position: relative; filter: drop-shadow(2px 2px white) drop-shadow(-1px -1px white); }
-.craft img { display: block; width: 88px; height: 76px; object-fit: contain; }
+.craft img { display: block; width: var(--vehicle-width); height: var(--vehicle-height); object-fit: contain; }
 .rocket .craft::after {
   content: '';
   position: absolute;
@@ -75,7 +82,7 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
 .drone .craft { animation: wobble .24s ease-in-out infinite alternate; }
 .airplane .tow {
   bottom: auto; top: 43%; left: auto; right: 100%;
-  width: auto; display: flex; align-items: center; transform: none;
+  width: calc(var(--vehicle-width) + 28px); display: flex; align-items: center; transform: none;
 }
 .airplane .tow::after { width: 28px; height: 3px; }
 @keyframes fly-up { to { transform: translateY(0); } }
@@ -99,7 +106,7 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
 .arrival[open] {
   inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 18px; display: grid; place-items: center;
-  overflow: hidden; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  overflow: clip; border: 0; border-radius: 0; box-shadow: none; background: transparent;
 }
 .arrival::backdrop { background: rgb(28 21 36 / 48%); }
 .postcard-scene { position: relative; width: min(100%, 455px); }
@@ -111,14 +118,19 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
 #place-country { font: 11px var(--pixel); text-transform: uppercase; }
 #place-name { font: clamp(19px, 4vw, 32px)/1.2 var(--pixel); margin: 12px 0; }
 .postcard-foot { border-top: 1px dashed #74657e; font: 12px/1.35 var(--body); }
-.courier { position: absolute; bottom: 100%; left: 56%; width: 100px; height: 102px; display: grid; grid-template-rows: 1fr 18px; justify-items: center; pointer-events: none; }
-.courier img { height: 84px; width: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px #23182b55); }
+.courier { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: var(--vehicle-width); height: calc(var(--vehicle-height) + 18px); display: grid; grid-template-rows: 1fr 18px; justify-items: center; pointer-events: none; }
+.courier img { height: var(--vehicle-height); width: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px #23182b55); }
 .courier i { width: 2px; height: 100%; background: #f9f2ff; box-shadow: 1px 0 var(--ink); }
-.arrival[data-vehicle="airplane"] .courier { bottom: auto; top: -58px; left: -12px; width: 120px; height: 64px; grid-template-rows: 1fr 10px; }
-.arrival[data-vehicle="airplane"] .courier img { height: 58px; }
+@media (min-width: 900px) {
+  .arrival[data-vehicle="airplane"] .courier {
+    bottom: auto; top: 45%; left: auto; right: 100%;
+    width: min(22vw, calc((100vw - 455px)/2 - 12px)); height: var(--vehicle-height);
+    transform: translateY(-50%); display: flex; align-items: center;
+  }
+  .arrival[data-vehicle="airplane"] .courier img { width: calc(100% - 20px); }
+  .arrival[data-vehicle="airplane"] .courier i { width: 20px; height: 2px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .arrival[open] .postcard-scene { animation: card-lift 1.12s cubic-bezier(.22,.6,.31,1) both; }
-  .arrival[data-vehicle="airplane"] .postcard-scene { animation-name: card-cross; }
   .arrival[data-vehicle="drone"][open] .courier img { animation: wobble .28s ease-in-out 4 alternate; }
   .arrival[data-vehicle="rocket"][open] .courier::before {
     content: ''; position: absolute; left: 44%; bottom: 4px; height: 27px; width: 13px;
@@ -126,8 +138,6 @@ dialog{border:1px solid var(--ink);background:white;color:var(--ink);padding:24p
     animation: smoke .35s ease-out 3; opacity: 0;
   }
 }
-@keyframes card-lift { from { transform: translateY(calc(100vh + 50%)); } to { transform: translateY(0); } }
-@keyframes card-cross { from { transform: translateX(calc(100vw + 50%)); } to { transform: translateX(0); } }
 @keyframes smoke { from { opacity: .95; transform: translateY(-8px) scale(.6); } to { opacity: 0; transform: translateY(22px) scale(1.7); } }
 
 body:has(.profile-page), body:has(.work-page), body:has(.case-page) { background: #e2cdef; }
@@ -178,4 +188,4 @@ body:has(.profile-page) .top, body:has(.work-page) .top, body:has(.case-page) .t
  .case-head { gap:18px; }.case-head img{aspect-ratio:1.65;}
  .navwrap nav a { font-size: clamp(8px,2vw,11px); }
 }
-@media(max-height:490px){.courier{height:68px;grid-template-rows:1fr 10px;}.courier img{height:58px;}.postcard-place{padding:10px 18px;}}
+@media(max-height:490px){.courier{height:calc(17vh + 10px);grid-template-rows:1fr 10px;}.courier img{height:17vh;}.postcard-place{padding:10px 18px;}}
