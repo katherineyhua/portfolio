@@ -1,0 +1,14 @@
+Player Sans Mono by Justin Penner. The license is in player-sans-license.txt.
+https://github.com/justinpenner/player-sans-mono
+
+Coastlines from Natural Earth, 1:110m land, public domain.
+https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
+
+Temporary preview photographs (Unsplash image URLs)
+wing.jpg https://images.unsplash.com/photo-1436491865332-7a61a109cc05
+technology.jpg https://images.unsplash.com/photo-1518770660439-4636190af475
+field.jpg https://images.unsplash.com/photo-1441974231531-c6227db76b6e
+painting.jpg https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5
+ceramics.jpg https://images.unsplash.com/photo-1490312278390-ab64016e0aa9
+graphic.jpg https://images.unsplash.com/photo-1550859492-d5da9d8e45f3
+studio.jpg https://images.unsplash.com/photo-1513364776144-60967b0f800f
