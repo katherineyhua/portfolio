@@ -92,7 +92,7 @@ footer a:hover { text-decoration: underline; }
 /* The three collections use the same image, title and caption treatment. */
 .sheet, .profile-page, .case-page { padding-block: var(--section-space); }
 .collection-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 9px 24px; border-bottom: 1px solid var(--rule); margin-bottom: clamp(20px,2.5vw,38px); padding-bottom: clamp(16px,1.8vw,28px); }
-.collection-head h1, .profile-heading h1 { font: clamp(24px,5.2vw,76px)/1.12 var(--pixel); letter-spacing: -.055em; }
+.collection-head h1, .profile-heading { font: clamp(24px,5.2vw,76px)/1.12 var(--pixel); letter-spacing: -.055em; }
 .work-grid, .gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(26px,3vw,48px) clamp(18px,2vw,30px); }
 .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .work-tile { display: block; text-decoration: none; }
@@ -105,7 +105,7 @@ footer a:hover { text-decoration: underline; }
 .work-tile:hover h2, .work-tile:focus-visible h2 { text-decoration: underline; text-underline-offset: .2em; }
 .photo-note, .case-head figcaption { font-size: 13px; color: #514459; }
 .photo-note { max-width: 42ch; }
-.back, .profile-heading a, .resume-link { display: inline-flex; align-items: center; min-height: 44px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; }
 .back { font-size: 11px; text-decoration: none; }
 .back:hover { text-decoration: underline; }
 .case-page { padding-top: clamp(16px,2.6vw,40px); }
@@ -130,9 +130,7 @@ footer a:hover { text-decoration: underline; }
 .project-nav strong { font-size: 15px; }
 
 /* Profile and contact */
-.profile-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: clamp(22px,3vw,46px); }
-.profile-heading h1 { color: white; text-shadow: 1px 2px #654974, -1px -1px #796187; }
-.profile-heading a, .resume-link { font: 12px/1.5 var(--pixel); }
+.profile-heading { margin-bottom: clamp(22px,3vw,46px); color: white; text-shadow: 1px 2px #654974, -1px -1px #796187; }
 .profile-layout { display: grid; grid-template-columns: minmax(0,1.9fr) minmax(210px,.76fr); align-items: start; gap: clamp(28px,5vw,80px); }
 .profile-row { display: grid; grid-template-columns: minmax(130px,.43fr) minmax(0,1fr); gap: 24px; }
 .profile-row + .profile-row { margin-top: clamp(20px,2.5vw,38px); }
@@ -145,7 +143,6 @@ footer a:hover { text-decoration: underline; }
 .profile-section > h2 { margin-bottom: 24px; font: clamp(20px,3vw,44px)/1.22 var(--pixel); letter-spacing: -.05em; }
 .profile-section .profile-row { grid-template-columns: minmax(0,.6fr) minmax(0,1.3fr); max-width: 1080px; }
 .section-intro { margin-bottom: 22px; }
-.resume-link { margin-top: 20px; }
 
 /* Native dialogs handle focus, dismissal and keyboard navigation. */
 :root:has(dialog[open]) { overflow: hidden; }
@@ -313,8 +310,6 @@ dialog::backdrop { background: rgb(28 21 36 / 60%); }
   .case-deck { margin-top: 10px; }
   .case-head h1 { font-size: clamp(21px,5.6vw,34px); }
   .project-nav a { flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; }
-  .profile-heading { flex-wrap: wrap; align-items: center; gap: 2px 12px; }
-  .profile-heading a { font-size: 10px; }
   .profile-layout { grid-template-columns: 1fr; gap: 22px; }
   .portrait { order: -1; }
   .portrait img { width: min(100%,310px); aspect-ratio: 1.35; object-position: center 34%; }
