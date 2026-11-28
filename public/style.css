@@ -137,6 +137,9 @@ footer a:hover { text-decoration: underline; }
   box-shadow: inset 0 0 0 3px #c3a8d4, inset 0 0 0 4px #796385, 2px 3px 0 #ab92b8;
 }
 .photo-window { display: block; overflow: hidden; border: 1px solid #806e89; }
+.engineering-photos .photo-window img { aspect-ratio: 3 / 4; }
+.photo-window img[src$="/launch.jpg"] { object-position: 80% center; }
+.photo-window img[src$="/motorsport.jpg"] { object-position: 57% center; }
 
 /* Project stars and their labels are single links. The rest of the sky is decorative. */
 .research-sky {
