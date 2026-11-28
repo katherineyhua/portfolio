@@ -96,10 +96,9 @@ footer a:hover { text-decoration: underline; }
 .work-grid, .gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(26px,3vw,48px) clamp(18px,2vw,30px); }
 .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .work-tile { display: block; text-decoration: none; }
-.work-image { display: block; position: relative; overflow: hidden; background: #d2badf; border-radius: 5px; }
+.work-image { display: block; overflow: hidden; background: #d2badf; border-radius: 5px; }
 .work-image img { width: 100%; aspect-ratio: 1.35; object-fit: cover; }
 .gallery .work-image img { aspect-ratio: 1.65; }
-.work-image span { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--ink); font: 20px/1 var(--body); }
 .work-tile h2, .gallery h2 { margin: 14px 0 7px; font: clamp(16px,1.45vw,22px)/1.35 var(--pixel); letter-spacing: -.025em; }
 .work-tile p, .gallery p { max-width: 50ch; line-height: 1.5; color: #423748; }
 .work-tile:hover h2, .work-tile:focus-visible h2 { text-decoration: underline; text-underline-offset: .2em; }
