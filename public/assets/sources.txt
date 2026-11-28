@@ -12,3 +12,12 @@ painting.jpg https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5
 ceramics.jpg https://images.unsplash.com/photo-1490312278390-ab64016e0aa9
 graphic.jpg https://images.unsplash.com/photo-1550859492-d5da9d8e45f3
 studio.jpg https://images.unsplash.com/photo-1513364776144-60967b0f800f
+
+Original portfolio photographs from Katherine Hua’s Framer site
+katherine.jpg https://framerusercontent.com/images/SUmsXnBiwgnvY8RXePv3nHQed4.jpg
+giraffe.jpg https://framerusercontent.com/images/AbSNuUIU17hPTWHoqQz1adAd8o.jpg
+
+Additional stand-in photographs
+launch.jpg https://images.unsplash.com/photo-1516849841032-87cbac4d88f7
+motorsport.jpg https://images.unsplash.com/photo-1544829099-b9a0c07fad1a
+drone-photo.jpg https://images.unsplash.com/photo-1473968512647-3e447244af8f

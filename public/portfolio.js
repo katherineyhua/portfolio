@@ -1,7 +1,7 @@
-const triggers = document.querySelectorAll('[data-open], [data-lightbox]');
+const triggers = document.querySelectorAll('[data-lightbox]');
 for (const trigger of triggers) {
   trigger.addEventListener('click', event => {
-    const dialog = document.getElementById(trigger.dataset.open || trigger.dataset.lightbox);
+    const dialog = document.getElementById(trigger.dataset.lightbox);
     if (!dialog || !dialog.showModal) return;
     event.preventDefault();
     dialog.showModal();
@@ -11,38 +11,53 @@ for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
+    if (dialog.classList.contains('arrival')) {
+      dialog.close();
+      return;
+    }
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
 }
 
-// Small monochrome sprites keep the transitions consistent with the ticket lettering.
-const sprites = {
-  rocket: [
-    '       ##       ', '      ####      ', '      ####      ', '     ######     ',
-    '     ##  ##     ', '     ##  ##     ', '     ######     ', '    ########    ',
-    '   ##########   ', '   ## #### ##   '
-  ],
-  airplane: [
-    '          ##    ', '        ###     ', '      #####   ##', '  ##############',
-    '################', '  ###########   ', '       ####     ', '         ###    '
-  ],
-  drone: [
-    ' ####      #### ', '   #        #   ', '  ###      ###  ', '    ##    ##    ',
-    '     ######     ', '    ########    ', '   ## #### ##   ', '   #        #   '
-  ]
+// Each stop owns its city copy and its vehicle. Replace the illustrations in assets/.
+const locations = {
+  reykjavik: {
+    name: 'Reykjavík', country: 'Iceland', coordinates: '64.15° N · 21.94° W', vehicle: 'rocket',
+    note: 'A stop on the southwest coast of Iceland.'
+  },
+  kyoto: {
+    name: 'Kyoto', country: 'Japan', coordinates: '35.01° N · 135.77° E', vehicle: 'drone',
+    note: 'A stop in the Kansai region of Japan.'
+  },
+  'buenos-aires': {
+    name: 'Buenos Aires', country: 'Argentina', coordinates: '34.60° S · 58.38° W', vehicle: 'airplane',
+    note: 'A stop on the shore of the Río de la Plata.'
+  }
 };
+
 function vehicleIcon(type) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 16;
-  canvas.height = 12;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#19181c';
-  sprites[type].forEach((row, y) => [...row].forEach((pixel, x) => {
-    if (pixel === '#') ctx.fillRect(x, y, 1, 1);
-  }));
-  return canvas;
+  const image = document.createElement('img');
+  image.src = 'assets/' + type + '.svg';
+  image.alt = '';
+  return image;
 }
+
+const arrival = document.querySelector('#location-card');
+for (const pin of document.querySelectorAll('[data-place]')) {
+  const place = locations[pin.dataset.place];
+  pin.dataset.label = place.name;
+  pin.addEventListener('click', () => {
+    arrival.dataset.vehicle = place.vehicle;
+    arrival.querySelector('.courier img').src = 'assets/' + place.vehicle + '.svg';
+    arrival.querySelector('#place-country').textContent = place.country;
+    arrival.querySelector('#place-name').textContent = place.name;
+    arrival.querySelector('#place-coordinates').textContent = place.coordinates;
+    arrival.querySelector('#place-note').textContent = place.note;
+    arrival.showModal();
+  });
+}
+
 const destinations = {
   'engineering.html': 'rocket',
   'research.html': 'drone',
