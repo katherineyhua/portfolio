@@ -3,14 +3,35 @@
 <meta name="theme-color" content="#ba96e3"><link rel="icon" type="image/svg+xml" href="assets/pixel-star.svg"><title>Research · Katherine Hua</title>
 <link rel="preload" href="assets/player-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="portfolio.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a>
+<body class="research-sky"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="navwrap"><a class="brand" href="index.html" aria-label="Katherine Hua, home"><img class="brandstar" src="assets/pixel-star.svg" alt=""> katherine hua</a>
 <nav aria-label="Main navigation"><a href="engineering.html">Engineering</a>
 <a aria-current="page" href="research.html">Research</a>
 <a href="art.html">Art</a>
 <a href="about.html">About me</a></nav><a class="resume" href="assets/Katherine-Hua-Resume.pdf" download>Résumé ↓</a></div></header>
-<main id="main" tabindex="-1"><section class="sheet work-page"><header class="collection-head"><h1>Research</h1><p class="photo-note">Project photographs are stand-ins.</p></header><div class="work-grid"><a class="work-tile" href="climate-risks.html"><div class="work-image"><img src="assets/field.jpg" alt="Sunlight falling on a wooded trail."></div>
-        <h2>Mapping Climate Risks</h2><p>Measuring heat and humidity and mapping climate risks on St. Croix.</p></a><a class="work-tile" href="space-exploration.html"><div class="work-image"><img src="assets/drone-photo.jpg" alt="A quadcopter hovering above a forest."></div>
-        <h2>Space Exploration Sector</h2><p>Environmental sensing and terrain classification at Johns Hopkins APL.</p></a><a class="work-tile" href="quantum-research.html"><div class="work-image"><img src="assets/technology.jpg" alt="A close view of an electronic circuit board."></div>
-        <h2>Quantum research</h2><p>Characterizing noise and drift in superconducting qubits at Johns Hopkins APL.</p></a></div></section></main>
+<main id="main" tabindex="-1">
+  <section class="sheet research-sheet" aria-labelledby="research-title">
+    <header class="collection-head">
+      <h1 id="research-title">Research</h1>
+      <p>Select a lavender star to open a project.</p>
+    </header>
+    <div class="star-chart">
+      <svg class="constellation-line" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M100 65 L300 0 L500 100" fill="none" stroke="currentColor" stroke-dasharray="2 6" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <a class="research-star climate-star" href="climate-risks.html" aria-labelledby="climate-title">
+        <h2 id="climate-title">Mapping Climate Risks</h2>
+        <p>Measuring heat and humidity and mapping climate risks on St. Croix.</p>
+      </a>
+      <a class="research-star space-star" href="space-exploration.html" aria-labelledby="space-title">
+        <h2 id="space-title">Space Exploration Sector</h2>
+        <p>Environmental sensing and terrain classification at Johns Hopkins APL.</p>
+      </a>
+      <a class="research-star quantum-star" href="quantum-research.html" aria-labelledby="quantum-title">
+        <h2 id="quantum-title">Quantum research</h2>
+        <p>Characterizing noise and drift in superconducting qubits at Johns Hopkins APL.</p>
+      </a>
+    </div>
+  </section>
+</main>
 <footer><span>Katherine Hua</span><a href="mailto:katherine.hua@duke.edu">katherine.hua@duke.edu ↗</a></footer></body></html>

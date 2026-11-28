@@ -89,7 +89,7 @@ footer a:hover { text-decoration: underline; }
 .pin:hover span, .pin:focus-visible span { background: white; transform: scale(1.16); }
 .pin::after { content: attr(data-label); position: absolute; top: 80%; white-space: nowrap; padding: 3px 6px; border-radius: 3px; background: #19181c; color: white; font: 12px/1.2 var(--body); }
 
-/* The three collections use the same image, title and caption treatment. */
+/* Collection layouts and project pages */
 .sheet, .profile-page, .case-page { padding-block: var(--section-space); }
 .collection-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 9px 24px; border-bottom: 1px solid var(--rule); margin-bottom: clamp(20px,2.5vw,38px); padding-bottom: clamp(16px,1.8vw,28px); }
 .collection-head h1, .profile-heading { font: clamp(24px,5.2vw,76px)/1.12 var(--pixel); letter-spacing: -.055em; }
@@ -127,6 +127,105 @@ footer a:hover { text-decoration: underline; }
 .project-nav a:hover strong { text-decoration: underline; }
 .project-nav small { color: var(--plum); font: 13px var(--body); text-transform: none; }
 .project-nav strong { font-size: 15px; }
+
+/* A dark rail and a lavender mat frame each engineering photograph. */
+.engineering-photos .work-image {
+  padding: clamp(10px, 1.2vw, 17px);
+  border: 2px solid #3e3049;
+  border-radius: 2px;
+  background: #f5ecfa;
+  box-shadow: inset 0 0 0 3px #c3a8d4, inset 0 0 0 4px #796385, 2px 3px 0 #ab92b8;
+}
+.photo-window { display: block; overflow: hidden; border: 1px solid #806e89; }
+
+/* Project stars and their labels are single links. The rest of the sky is decorative. */
+.research-sky {
+  --sky: #050505;
+  background: var(--sky) url("assets/starfield.svg") left var(--header-height, 0px) repeat;
+}
+.research-sky main { display: flex; flex-direction: column; color: var(--paper); }
+.research-sky footer { color: var(--paper); border-color: #52455b; }
+.research-sheet { flex: 1; display: flex; flex-direction: column; }
+.research-sheet .collection-head { border-color: #52455b; }
+.research-sheet .collection-head p { font-size: 15px; color: #e1d8e9; }
+.research-sheet :is(h1,h2,p) { background-color: var(--sky); box-shadow: 0 0 6px 2px var(--sky); }
+.star-chart {
+  --star-size: 36px;
+  --rise: clamp(110px, 14vw, 190px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: start;
+  margin-block: auto;
+}
+.constellation-line {
+  position: absolute;
+  top: calc(var(--star-size) / 2);
+  width: 100%;
+  height: var(--rise);
+  overflow: visible;
+  color: #7b6889;
+  pointer-events: none;
+}
+.research-star {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(8px,1.6vw,24px);
+  text-align: center;
+  text-decoration: none;
+}
+.climate-star { margin-top: calc(var(--rise) * .65); }
+.quantum-star { margin-top: var(--rise); }
+.research-star::before {
+  content: "";
+  width: var(--star-size);
+  height: var(--star-size);
+  margin-bottom: 5px;
+  background: var(--purple);
+  -webkit-mask: url("assets/pixel-star.svg") center / contain no-repeat;
+  mask: url("assets/pixel-star.svg") center / contain no-repeat;
+}
+.research-star h2 {
+  color: #dac1f4;
+  font: clamp(15px,1.45vw,22px)/1.4 var(--pixel);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.research-star p {
+  max-width: 34ch;
+  color: #dfdae3;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.research-star:is(:hover,:focus-visible) h2 { text-decoration: underline; text-underline-offset: .25em; }
+.research-star:is(:hover,:focus-visible)::before { background: #e3caff; }
+.research-star:focus-visible { outline-color: var(--purple); outline-offset: 5px; }
+
+@media (max-width: 760px) {
+  .star-chart { --star-size: 30px; grid-template-columns: 1fr; gap: clamp(26px,5vh,54px); }
+  .constellation-line { display: none; }
+  .research-star {
+    grid-template-columns: var(--star-size) minmax(0,1fr);
+    justify-items: start;
+    align-items: start;
+    gap: 4px 14px;
+    width: min(100%, 440px);
+    margin: 0;
+    padding: 5px 0;
+    text-align: left;
+  }
+  .research-star::before { grid-row: 1 / 3; margin: 0; }
+  .research-star h2 { align-self: center; }
+  .research-star p { grid-column: 2; }
+  .space-star { justify-self: end; width: min(92%, 440px); }
+  .quantum-star { margin-left: 3%; max-width: 97%; }
+}
 
 /* Profile and contact */
 .profile-heading { margin-bottom: clamp(22px,3vw,46px); color: white; text-shadow: 1px 2px #654974, -1px -1px #796187; }
